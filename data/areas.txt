@@ -1,0 +1,25 @@
+1|Kemari|140|560
+2|Karachi Port|220|530
+3|Clifton|340|590
+4|DHA|460|600
+5|Defence Phase 8|580|630
+6|Lyari|250|450
+7|Saddar|360|480
+8|PECHS|460|460
+9|Tariq Road|500|420
+10|Bahadurabad|530|380
+11|Shahrah-e-Faisal|600|470
+12|Nazimabad|340|340
+13|North Nazimabad|350|250
+14|FB Area|460|300
+15|Gulshan Chowrangi|560|320
+16|Gulshan-e-Iqbal|560|260
+17|Sohrab Goth|560|170
+18|Orangi Town|220|270
+19|Surjani Town|360|100
+20|Gulistan-e-Johar|700|280
+21|Airport|770|360
+22|Model Colony|860|340
+23|Malir|880|430
+24|Korangi|720|530
+25|Landhi|860|540

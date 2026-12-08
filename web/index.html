@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karachi Route Planner — Interactive DSA Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Left/Center Interactive Map Canvas -->
+        <main class="map-stage">
+            <header class="top-bar">
+                <div class="brand">
+                    <span class="brand-badge">DSA</span>
+                    <div>
+                        <h1>Karachi Route Planner</h1>
+                        <p class="subtitle">Interactive Weighted Graph &amp; Pathfinding Visualizer &bull; by Aman Mushtaq</p>
+                    </div>
+                </div>
+                <div class="top-actions">
+                    <button id="btn-sample-route" class="btn btn-subtle" title="Load a sample route (Saddar to Airport)">Try Sample Route</button>
+                    <button id="btn-reset-roads" class="btn btn-subtle" title="Unblock all blocked roads">Reset Roads</button>
+                </div>
+            </header>
+
+            <div class="canvas-wrapper" id="canvas-wrapper">
+                <canvas id="map-canvas"></canvas>
+                <div id="map-tooltip" class="map-tooltip hidden"></div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar Control Panel -->
+        <aside class="control-panel">
+            <div class="panel-header">
+                <h2>ROUTE CONTROLS</h2>
+                <span class="pill">25 Areas &bull; 48 Roads</span>
+            </div>
+
+            <!-- Start & Destination with Trie Autocomplete -->
+            <div class="form-group">
+                <label for="start-input">Start Area</label>
+                <div class="autocomplete-wrap">
+                    <input type="text" id="start-input" placeholder="e.g. Saddar or click map" autocomplete="off">
+                    <div id="start-suggestions" class="suggestions-dropdown hidden"></div>
+                </div>
+            </div>
+
+            <div class="swap-row">
+                <button id="btn-swap" class="btn btn-icon" title="Swap Start and Destination">⇅ Swap</button>
+            </div>
+
+            <div class="form-group">
+                <label for="end-input">Destination Area</label>
+                <div class="autocomplete-wrap">
+                    <input type="text" id="end-input" placeholder="e.g. Gulshan-e-Iqbal or click map" autocomplete="off">
+                    <div id="end-suggestions" class="suggestions-dropdown hidden"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="algo-select">Algorithm</label>
+                <select id="algo-select">
+                    <option value="dijkstra">Dijkstra (Shortest Distance)</option>
+                    <option value="bfs">BFS (Fewest Stops)</option>
+                    <option value="dfs">DFS (All Alternative Routes)</option>
+                </select>
+            </div>
+
+            <button id="btn-find-route" class="btn btn-primary btn-block">Find Route</button>
+            <button id="btn-compare" class="btn btn-compare btn-block">Compare Dijkstra vs BFS</button>
+
+            <div id="status-bar" class="status-bar status-ok">
+                Ready. Type area names or click nodes on the map.
+            </div>
+
+            <!-- Animation & Playback -->
+            <details class="accordion" open>
+                <summary>Animation &amp; Playback</summary>
+                <div class="accordion-body">
+                    <div class="btn-row-3">
+                        <button id="btn-play" class="btn">Play</button>
+                        <button id="btn-pause" class="btn">Pause</button>
+                        <button id="btn-reset-anim" class="btn">Reset</button>
+                    </div>
+                    <div class="slider-row">
+                        <label for="speed-slider">Speed:</label>
+                        <input type="range" id="speed-slider" min="30" max="400" value="150">
+                        <span id="speed-value" class="cyan-text">150 ms</span>
+                    </div>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="skip-animation">
+                        <span>Skip animation (Instant result)</span>
+                    </label>
+                </div>
+            </details>
+
+            <!-- Search Result -->
+            <details class="accordion" open>
+                <summary>Search Result</summary>
+                <div class="accordion-body">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Distance</span>
+                            <span id="res-distance" class="metric-value gold-text">-</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Stops</span>
+                            <span id="res-stops" class="metric-value">-</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Explored</span>
+                            <span id="res-visited" class="metric-value cyan-text">-</span>
+                        </div>
+                    </div>
+
+                    <label class="sub-label">Route Path:</label>
+                    <div id="res-path" class="path-box">No route selected yet.</div>
+
+                    <div id="dfs-section" class="hidden">
+                        <label class="sub-label">Alternative Routes (DFS):</label>
+                        <div class="btn-row-2">
+                            <button id="btn-sort-dist" class="btn btn-sm">Sort by Distance</button>
+                            <button id="btn-sort-stops" class="btn btn-sm">Sort by Stops</button>
+                        </div>
+                        <ul id="dfs-routes-list" class="item-list"></ul>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Road Closures -->
+            <details class="accordion">
+                <summary>Road Closures</summary>
+                <div class="accordion-body">
+                    <p class="hint-text">Click any road on the map to block/unblock it, or pick two connected areas:</p>
+                    <select id="block-area-1" class="mb-6"></select>
+                    <select id="block-area-2" class="mb-8"></select>
+                    <div class="btn-row-2">
+                        <button id="btn-block-road" class="btn btn-danger">Block Road</button>
+                        <button id="btn-unblock-road" class="btn btn-success">Unblock Road</button>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Recent Searches & Undo -->
+            <details class="accordion">
+                <summary>Recent Searches (Undo Stack)</summary>
+                <div class="accordion-body">
+                    <ul id="history-list" class="item-list">
+                        <li class="empty-item">No searches yet.</li>
+                    </ul>
+                    <button id="btn-undo" class="btn btn-block mt-8">Undo Last Search</button>
+                </div>
+            </details>
+
+            <!-- BST Alphabetical Areas & Benchmark -->
+            <details class="accordion">
+                <summary>All Areas (BST Inorder)</summary>
+                <div class="accordion-body">
+                    <p class="hint-text">Listed alphabetically via Binary Search Tree inorder traversal. Click an area to fill Start/End:</p>
+                    <div id="bst-areas-list" class="chips-grid"></div>
+                </div>
+            </details>
+
+            <button id="btn-benchmark" class="btn btn-block">Run Performance Benchmark</button>
+        </aside>
+    </div>
+
+    <!-- Modal Dialog (Comparison / Benchmark) -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Results</h3>
+                <button id="modal-close" class="btn btn-sm">&times; Close</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+/* Karachi Route Planner - Premium Dark Theme */
+
+.root {
+    -fx-font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    -fx-base: #141923;
+    -fx-background: #141923;
+    -fx-text-fill: #e0e6ed;
+}
+
+/* Control Panel Container */
+.control-panel {
+    -fx-background-color: #161c28;
+    -fx-border-color: #232c3d;
+    -fx-border-width: 0 0 0 1;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: #141923;
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #2e3b52;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar:vertical .thumb:hover, .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #00b0ff;
+}
+
+/* Headings and Labels */
+.header-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00e5ff;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #90a4ae;
+}
+
+/* Text Fields and ComboBoxes */
+.text-field, .combo-box {
+    -fx-background-color: #1c2433;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #607289;
+    -fx-background-radius: 6px;
+    -fx-border-color: #2d3b52;
+    -fx-border-radius: 6px;
+    -fx-padding: 7 10;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #00b0ff;
+    -fx-background-color: #212c3f;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 176, 255, 0.3), 6, 0, 0, 0);
+}
+
+.combo-box .cell {
+    -fx-text-fill: #e0e6ed;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1a2230;
+    -fx-border-color: #2e3b52;
+    -fx-border-radius: 6px;
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: #e0e6ed;
+    -fx-padding: 6 10;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #00b0ff;
+    -fx-text-fill: #ffffff;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #253147;
+    -fx-text-fill: #e0e6ed;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-color: #354663;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #2f3e59;
+    -fx-border-color: #00b0ff;
+    -fx-text-fill: #ffffff;
+}
+
+.button:pressed {
+    -fx-background-color: #1a2436;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #0091ea, #00b0ff);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+    -fx-font-size: 13px;
+    -fx-padding: 9 16;
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #00b0ff, #00e5ff);
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 229, 255, 0.4), 8, 0, 0, 0);
+}
+
+.compare-button {
+    -fx-background-color: #6a1b9a;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #8e24aa;
+}
+
+.compare-button:hover {
+    -fx-background-color: #8e24aa;
+    -fx-effect: dropshadow(three-pass-box, rgba(142, 36, 170, 0.4), 8, 0, 0, 0);
+}
+
+/* TitledPane */
+.titled-pane {
+    -fx-text-fill: #cfd8dc;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #1e2636;
+    -fx-border-color: #2b374c;
+    -fx-border-radius: 6px 6px 0 0;
+    -fx-background-radius: 6px 6px 0 0;
+    -fx-padding: 7 10;
+}
+
+.titled-pane > .title:hover {
+    -fx-background-color: #242e42;
+}
+
+.titled-pane > *.content {
+    -fx-background-color: #161c28;
+    -fx-border-color: #2b374c;
+    -fx-border-radius: 0 0 6px 6px;
+    -fx-background-radius: 0 0 6px 6px;
+}
+
+/* ListViews and TextAreas */
+.list-view, .text-area {
+    -fx-background-color: #131822;
+    -fx-border-color: #263244;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #e0e6ed;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cfd8dc;
+    -fx-padding: 5 8;
+}
+
+.list-cell:filled:selected, .list-cell:filled:selected:hover {
+    -fx-background-color: #00b0ff;
+    -fx-text-fill: #ffffff;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #1f283a;
+}
+
+/* Slider */
+.slider .track {
+    -fx-background-color: #232c3d;
+    -fx-pref-height: 4px;
+}
+
+.slider .thumb {
+    -fx-background-color: #00e5ff;
+    -fx-background-radius: 10px;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+/* Tooltip */
+.tooltip {
+    -fx-background-color: #1e2638;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #00e5ff;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 6 10;
+    -fx-font-size: 11px;
+}
+
+/* ContextMenu Dropdown */
+.context-menu {
+    -fx-background-color: #18202d;
+    -fx-border-color: #2b394f;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 4;
+}
+
+.menu-item:hover, .menu-item:focused {
+    -fx-background-color: #00b0ff;
+    -fx-text-fill: #ffffff;
+}
